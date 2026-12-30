@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_text.dart';
+import '../screens/detail_screen.dart';
 
 class PostCard extends StatelessWidget {
   final String userName;
@@ -52,6 +53,25 @@ class PostCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () => Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => DetailScreen(
+            userName: userName,
+            postContent: postContent,
+            date: date,
+            numOfLikes: numOfLikes,
+            imageUrl: imageUrl,
+            profileImageUrl: profileImageUrl,
+          ),
+        ),
+      ),
+      child: _card(),
+    );
+  }
+
+  Widget _card() {
     return Card(
       margin: EdgeInsets.all(ScreenUtil().setSp(10)),
       child: Padding(

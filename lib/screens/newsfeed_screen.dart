@@ -1,7 +1,7 @@
 
 import 'package:flutter/material.dart';
 import '../widgets/newsfeed_card.dart';
-
+import 'detail_screen.dart';
 class NewsFeedScreen extends StatelessWidget {
   final void Function(String, String, String) onNotification;
 
@@ -101,8 +101,26 @@ class NewsFeedScreen extends StatelessWidget {
       ),
     ];
 
-    return ListView(
-      children: posts,
+        return ListView(
+      children: [
+        for (final p in posts)
+          GestureDetector(
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => DetailScreen(
+                  userName: p.userName,
+                  postContent: p.postContent,
+                  date: p.date,
+                  numOfLikes: p.numOfLikes,
+                  imageUrl: p.postImagePath ?? '',
+                  profileImageUrl: p.avatarPath,
+                ),
+              ),
+            ),
+            child: p,
+          ),
+      ],
     );
   }
 }
